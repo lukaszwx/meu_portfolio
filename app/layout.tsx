@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     icon: { url: '/assets/raven-original.png', type: 'image/png' },
     apple: '/assets/raven-original.png',
   },
-  title: 'Nox Vesper — Lucas Neves',
+  title: 'Lucas Neves',
   description: 'Site de Lucas Neves: interfaces, aplicações web e experiências digitais.',
 };
 
