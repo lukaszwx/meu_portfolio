@@ -104,9 +104,9 @@ export default function TheAwakening() {
           positions[i * 3] = (Math.random() - .5) * 20;
           positions[i * 3 + 1] = (Math.random() - .5) * 12;
           positions[i * 3 + 2] = (Math.random() - .5) * 8;
-          colors[i * 3] = .56 + Math.random() * .38;
-          colors[i * 3 + 1] = .025 + Math.random() * .045;
-          colors[i * 3 + 2] = .06 + Math.random() * .09;
+          colors[i * 3] = .12 + Math.random() * .12;
+          colors[i * 3 + 1] = .35 + Math.random() * .25;
+          colors[i * 3 + 2] = .75 + Math.random() * .25;
           sizes[i] = .018 + Math.random() * .045;
         }
         particleGeometry = new THREE.BufferGeometry();
@@ -158,7 +158,7 @@ export default function TheAwakening() {
           .to('.awakening__flare', { opacity: 0, scale: 2.4, duration: .8 }, 1.05)
           .to('.awakening__brand-stage', { opacity: 1, duration: .18, ease: 'sine.out' }, .74)
           .to('.awakening__logo', { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'power2.inOut' }, 2.0)
-          .to('.awakening__brand-stage', { filter: 'drop-shadow(0 0 42px rgba(255,34,78,.24))', duration: .8 }, 2.6)
+          .to('.awakening__brand-stage', { filter: 'drop-shadow(0 0 42px rgba(36,107,253,.24))', duration: .8 }, 2.6)
           .to('.awakening__city', { opacity: 1, scale: 1.025, xPercent: -1.4, duration: 4.3, ease: 'sine.inOut' }, 5.1)
           .to('.awakening__blackout', { opacity: 0, duration: 2.1, ease: 'power2.inOut' }, 5.15)
           .to(cameraMotion, { x: .25, y: -.08, z: 13.15, duration: 4.6, ease: 'sine.inOut' }, 4.85)
