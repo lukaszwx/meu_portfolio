@@ -7,7 +7,7 @@ export default function Home() {
     <main className="relative min-h-screen overflow-hidden bg-black">
       <iframe
         src="/portfolio?intro=off"
-        title="Página inicial de Nox Vesper"
+        title="Página inicial de Lucas Neves"
         className="fixed inset-0 h-screen w-screen border-0"
         allow="autoplay"
       />
