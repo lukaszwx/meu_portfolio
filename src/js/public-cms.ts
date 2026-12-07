@@ -142,7 +142,7 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
   const digitos = (configuracoes.whatsapp || '869944913282').replace(/\D/g, '');
   const numero = digitos.startsWith('55') ? digitos : '55' + digitos;
   const whatsapp = 'https://wa.me/' + numero + '?text=' + encodeURIComponent('Oi, Lucas! Quero conversar sobre um projeto.');
-  document.querySelectorAll('a[href^="mailto:"]').forEach(ancora => ancora.setAttribute('href', 'mailto:' + email + '?subject=' + encodeURIComponent('Projeto Nox Vesper')));
+  document.querySelectorAll('a[href^="mailto:"]').forEach(ancora => ancora.setAttribute('href', 'mailto:' + email + '?subject=' + encodeURIComponent('Projeto Lucas Neves')));
   document.querySelectorAll('a[href^="https://wa.me/"]').forEach(ancora => ancora.setAttribute('href', whatsapp));
   if (configuracoes.imagemPerfil) {
     const perfil = document.querySelector('.about__visual img') as HTMLImageElement | null;
@@ -198,7 +198,7 @@ formulario?.addEventListener('submit', evento => {
   evento.preventDefault();
   if (!formulario.reportValidity()) return;
   const dados = new FormData(formulario);
-  const assunto = encodeURIComponent('Nox Vesper — ' + String(dados.get('subject') || 'Contato'));
+  const assunto = encodeURIComponent('Lucas Neves — ' + String(dados.get('subject') || 'Contato'));
   const corpo = encodeURIComponent(
     'Nome: ' + String(dados.get('name') || '') + '\n' +
     'E-mail: ' + String(dados.get('email') || '') + '\n\n' +
