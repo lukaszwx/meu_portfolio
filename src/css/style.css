@@ -46,3 +46,8 @@
 :root{--bg:#050810;--panel:#101827;--white:#f0f4fa;--muted:#a5b3ca;--pink:#246bfd;--hot:#85baff;--red:#3b82f6;--mono:'IBM Plex Mono',monospace;--body:'Geist',sans-serif;--display:'Space Grotesk',sans-serif}
 .brand__mark,.brand-story__mark img{filter:hue-rotate(225deg)}
 .intro__logo{filter:hue-rotate(225deg) drop-shadow(0 0 26px #246bfd55)}
+
+/* Midnight Raven: retain the existing image as a fallback until the approved WebP is installed. */
+.hero__backdrop{background-image:url('../../assets/raven-midnight.webp'),url('../../assets/hero-raven-city.jpg');background-position: center 50%,center 55%;background-size:cover,cover;background-repeat:no-repeat,no-repeat;background-color:#050810}
+.hero__shade{background:linear-gradient(90deg,rgba(5,8,16,.78) 0%,rgba(5,8,16,.42) 30%,rgba(5,8,16,.06) 62%,transparent 82%),linear-gradient(0deg,#050810 0%,transparent 18%,transparent 88%,rgba(5,8,16,.12) 100%)}
+@media(max-width:767px){.hero__backdrop{background-size:auto 540px,auto 540px;background-position:58% top,72% top;background-repeat:no-repeat,no-repeat}.hero__shade{background:linear-gradient(0deg,#050810 0%,#050810 25%,rgba(5,8,16,.75) 42%,rgba(5,8,16,.08) 72%,transparent 100%)}}
