@@ -195,7 +195,7 @@ export default function TheAwakening() {
   if (!visible) return null;
 
   return (
-    <div className="awakening" ref={root} role="dialog" aria-label="Introdução cinematográfica Nox Vesper" aria-modal="true">
+    <div className="awakening" ref={root} role="dialog" aria-label="Introdução cinematográfica Lucas Neves" aria-modal="true">
       <div className="awakening__blackout" />
       <div className="awakening__particle-haze" />
       <div className="awakening__city" style={{ backgroundImage: "url('/assets/hero-raven-city.jpg')" }} aria-hidden="true" />
@@ -208,7 +208,7 @@ export default function TheAwakening() {
         <img className="awakening__logo" src="/assets/raven-original.png" alt="" />
       </div>
       <div className="awakening__name" aria-hidden="true"><h1>LUCAS <span>NEVES</span></h1><p>DESENVOLVEDOR FULLSTACK</p></div>
-      <p className="awakening__caption" aria-hidden="true">VICE CITY · APÓS O ANOITECER</p>
+      
       <button className="awakening__skip" type="button">Pular intro <span>↗</span></button>
       <div className="awakening__progress" aria-hidden="true"><i /></div>
       <div className="awakening__vignette" />
