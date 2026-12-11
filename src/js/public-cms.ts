@@ -18,6 +18,14 @@ type ConteudoPublicado = {
   configuracoes?: Record<string, string>;
 };
 
+// Atualiza os endereços antigos que ainda estão gravados no CMS.
+const linksAntigos = new Map([
+  ['https://brasa-burger-lucas-demo.epiccow8.chatgpt.site', 'https://brasa-burger-iota.vercel.app'],
+  ['https://rift-beyond-the-can.ln620416.chatgpt.site', 'https://rift-chi-eight.vercel.app'],
+  ['https://santa-teresinha-teresina.epiccow8.chatgpt.site', 'https://santa-terezinha-site.vercel.app'],
+  ['https://vi-sunset-stories.epiccow8.chatgpt.site', 'https://sunset-stories.vercel.app'],
+]);
+
 const configuracao = window.noxFirebaseConfig;
 const modoPreview = new URLSearchParams(location.search).get('modoPreview') === 'rascunho';
 const campos: Record<string, string> = {
@@ -108,7 +116,7 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
         imagem.src = imagemDoProjeto(destaque.imagem);
         imagem.alt = 'Captura do projeto ' + destaque.nome;
       }
-      artigo.querySelectorAll('a').forEach(ancora => { if (destaque.url) ancora.setAttribute('href', destaque.url); });
+      artigo.querySelectorAll('a').forEach(ancora => { if (destaque.url) ancora.setAttribute('href', linkDoProjeto(destaque.url)); });
       const tags = artigo.querySelector('.tags');
       if (tags) preencherTecnologias(tags, destaque.tecnologias);
     }
@@ -127,7 +135,7 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
       ancora.className = 'project-screenshot';
       ancora.target = '_blank';
       ancora.rel = 'noreferrer';
-      ancora.href = projeto.url || '#contato';
+      ancora.href = linkDoProjeto(projeto.url) || '#contato';
       const imagem = document.createElement('img');
       imagem.src = imagemDoProjeto(projeto.imagem);
       imagem.alt = 'Captura do projeto ' + projeto.nome;
@@ -176,6 +184,10 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
   if (configuracoes.tituloSeo) document.title = configuracoes.tituloSeo;
   const descricao = document.querySelector('meta[name="description"]');
   if (descricao && configuracoes.descricaoSeo) descricao.setAttribute('content', configuracoes.descricaoSeo);
+}
+
+function linkDoProjeto(url: string) {
+  return linksAntigos.get(url.replace(/\/$/, '')) ?? url;
 }
 
 function preencherTecnologias(elemento: Element, tecnologias: string) {

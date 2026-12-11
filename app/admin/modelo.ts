@@ -89,10 +89,10 @@ export const conteudoInicial: ConteudoSite = {
     },
   },
   projetos: [
-    { id: 'brasa-burger', nome: 'Brasa Burger', categoria: 'commerce', descricao: 'Cardápio digital com adicionais, revisão do pedido e finalização pelo WhatsApp.', imagem: 'assets/brasa-real-project.jpg', url: 'https://brasa-burger-lucas-demo.epiccow8.chatgpt.site', tecnologias: 'Cardápio digital, WhatsApp', publicado: true },
-    { id: 'rift', nome: 'RIFT', categoria: 'web', descricao: 'Experiência interativa para explorar sabores, com cenários e transições próprias para cada lata.', imagem: 'assets/rift-projeto.webp', url: 'https://rift-beyond-the-can.ln620416.chatgpt.site', tecnologias: 'JavaScript, GSAP', publicado: true },
-    { id: 'santa-teresinha', nome: 'Santa Teresinha', categoria: 'systems', descricao: 'Site da comunidade com área pública e painel para atualizar o conteúdo.', imagem: 'assets/santa-teresinha-projeto.webp', url: 'https://santa-teresinha-teresina.epiccow8.chatgpt.site', tecnologias: 'JavaScript, Firebase', publicado: true },
-    { id: 'sunset-stories', nome: 'Sunset Stories', categoria: 'web', descricao: 'Galeria de cenas urbanas com autenticação e gestão de conteúdo.', imagem: 'assets/sunset-real-project.jpg', url: 'https://vi-sunset-stories.epiccow8.chatgpt.site', tecnologias: 'JavaScript, Firebase, GSAP, Three.js', publicado: true },
+    { id: 'brasa-burger', nome: 'Brasa Burger', categoria: 'commerce', descricao: 'Cardápio digital com adicionais, revisão do pedido e finalização pelo WhatsApp.', imagem: 'assets/brasa-real-project.jpg', url: 'https://brasa-burger-iota.vercel.app', tecnologias: 'Cardápio digital, WhatsApp', publicado: true },
+    { id: 'rift', nome: 'RIFT', categoria: 'web', descricao: 'Experiência interativa para explorar sabores, com cenários e transições próprias para cada lata.', imagem: 'assets/rift-projeto.webp', url: 'https://rift-chi-eight.vercel.app', tecnologias: 'JavaScript, GSAP', publicado: true },
+    { id: 'santa-teresinha', nome: 'Santa Teresinha', categoria: 'systems', descricao: 'Site da comunidade com área pública e painel para atualizar o conteúdo.', imagem: 'assets/santa-teresinha-projeto.webp', url: 'https://santa-terezinha-site.vercel.app', tecnologias: 'JavaScript, Firebase', publicado: true },
+    { id: 'sunset-stories', nome: 'Sunset Stories', categoria: 'web', descricao: 'Galeria de cenas urbanas com autenticação e gestão de conteúdo.', imagem: 'assets/sunset-real-project.jpg', url: 'https://sunset-stories.vercel.app', tecnologias: 'JavaScript, Firebase, GSAP, Three.js', publicado: true },
   ],
   configuracoes: {
     email: 'lukas.enginer7@gmail.com',
