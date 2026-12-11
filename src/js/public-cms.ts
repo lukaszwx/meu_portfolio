@@ -1,3 +1,4 @@
+import { conteudoInicial } from '../../app/admin/modelo';
 import { initializeApp } from 'firebase/app';
 import { doc, getFirestore, onSnapshot } from 'firebase/firestore';
 
@@ -42,7 +43,11 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
   const textos = conteudo.textos?.[idioma] || conteudo.textos?.pt || {};
   for (const [chave, seletor] of Object.entries(campos)) {
     const elemento = document.querySelector(seletor);
-    if (elemento && textos[chave]) elemento.textContent = textos[chave];
+    if (elemento && textos[chave]) {
+      elemento.textContent = textos[chave]
+        .replace('estudante de Análise e Desenvolvimento de Sistemas', 'formado em Análise e Desenvolvimento de Sistemas')
+        .replace('a Systems Analysis and Development student', 'a Systems Analysis and Development graduate');
+    }
   }
   if (textos.sobreTitulo) {
     const titulo = document.querySelector('.about__copy h2');
@@ -82,8 +87,15 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
       if (descricao) descricao.textContent = etapa[1] || '';
     });
   }
-  const projetos = (conteudo.projetos || []).filter(projeto => projeto.publicado && !projeto.removidoEm);
-  const destaque = projetos.find(projeto => projeto.id === 'sunset-stories') || projetos[0];
+  const projetosSalvos = conteudo.projetos ?? conteudoInicial.projetos;
+  const idsSalvos = new Set(projetosSalvos.map(projeto => projeto.id));
+  const novosProjetos = ['rift', 'santa-teresinha'];
+  const projetosComplementares = conteudoInicial.projetos.filter(projeto =>
+    novosProjetos.includes(projeto.id) && !idsSalvos.has(projeto.id),
+  );
+  const projetos = [...projetosSalvos, ...projetosComplementares]
+    .filter(projeto => projeto.publicado && !projeto.removidoEm);
+  const destaque = projetos.find(projeto => projeto.id === 'brasa-burger') || projetos[0];
   if (destaque) {
     const artigo = document.querySelector('.featured-project');
     if (artigo) {
@@ -98,14 +110,12 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
       }
       artigo.querySelectorAll('a').forEach(ancora => { if (destaque.url) ancora.setAttribute('href', destaque.url); });
       const tags = artigo.querySelector('.tags');
-      if (tags) tags.textContent = destaque.tecnologias;
+      if (tags) preencherTecnologias(tags, destaque.tecnologias);
     }
-    const miniatura = document.querySelector('.featured .featured__image') as HTMLElement | null;
-    if (miniatura) miniatura.style.backgroundImage = 'url("' + imagemDoProjeto(destaque.imagem) + '")';
-    const nomeMiniatura = document.querySelector('.featured>span:nth-child(2)>b');
-    if (nomeMiniatura) nomeMiniatura.textContent = destaque.nome.toUpperCase();
   }
-  const outrosProjetos = projetos.filter(projeto => projeto.id !== (destaque?.id || ''));
+  const outrosProjetos = projetos.filter(projeto => projeto.id !== destaque?.id);
+  const sunset = outrosProjetos.findIndex(projeto => projeto.id === 'sunset-stories');
+  if (sunset !== -1) outrosProjetos.push(...outrosProjetos.splice(sunset, 1));
   const grade = document.querySelector('.project-cards--real');
   if (grade) {
     grade.replaceChildren();
@@ -114,11 +124,14 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
       card.className = 'project-card';
       card.dataset.category = projeto.categoria;
       const ancora = document.createElement('a');
-      ancora.className = 'project-screenshot project-screenshot--brasa';
+      ancora.className = 'project-screenshot';
+      ancora.target = '_blank';
+      ancora.rel = 'noreferrer';
       ancora.href = projeto.url || '#contato';
       const imagem = document.createElement('img');
       imagem.src = imagemDoProjeto(projeto.imagem);
-      imagem.alt = 'Captura real do projeto ' + projeto.nome;
+      imagem.alt = 'Captura do projeto ' + projeto.nome;
+      imagem.loading = 'lazy';
       const textoLink = document.createElement('span');
       textoLink.textContent = 'Abrir projeto ↗';
       ancora.append(imagem, textoLink);
@@ -128,11 +141,7 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
       descricao.textContent = projeto.descricao;
       const tags = document.createElement('div');
       tags.className = 'tags';
-      projeto.tecnologias.split(',').map(item => item.trim()).filter(Boolean).forEach(item => {
-        const tag = document.createElement('span');
-        tag.textContent = item;
-        tags.append(tag);
-      });
+      preencherTecnologias(tags, projeto.tecnologias);
       card.append(ancora, titulo, descricao, tags);
       grade.append(card);
     }
@@ -148,27 +157,34 @@ function aplicarConteudo(conteudo: ConteudoPublicado) {
     const perfil = document.querySelector('.about__visual img') as HTMLImageElement | null;
     if (perfil) perfil.src = imagemDoProjeto(configuracoes.imagemPerfil);
   }
-  const imagensDeFundo: Array<[string, string | undefined]> = [
-    ['.hero__backdrop', configuracoes.imagemHero],
-    ['.skills__backdrop', configuracoes.imagemHabilidades],
-  ];
-  imagensDeFundo.forEach(([seletor, url]) => {
-    const elemento = document.querySelector(seletor) as HTMLElement | null;
-    if (elemento && url) elemento.style.backgroundImage = 'url("' + imagemDoProjeto(url) + '")';
-  });
   const imagensDosInteresses = [configuracoes.imagemJiuJitsu, configuracoes.imagemTecnologia, configuracoes.imagemCinema, configuracoes.imagemDesign];
   document.querySelectorAll('.interest-card img').forEach((imagem, indice) => {
     if (imagensDosInteresses[indice]) (imagem as HTMLImageElement).src = imagemDoProjeto(imagensDosInteresses[indice]);
   });
   const github = document.querySelectorAll('a[href^="https://github.com/"]');
-  github.forEach(ancora => { if (configuracoes.github) ancora.setAttribute('href', configuracoes.github); });
+  github.forEach(ancora => {
+    if (configuracoes.github && ancora.getAttribute('href') === conteudoInicial.configuracoes.github) {
+      ancora.setAttribute('href', configuracoes.github);
+    }
+  });
   document.querySelectorAll('a[href="https://www.linkedin.com/"]').forEach(ancora => {
-    if (configuracoes.linkedin) ancora.setAttribute('href', configuracoes.linkedin);
-    else (ancora as HTMLElement).hidden = true;
+    if (configuracoes.linkedin && configuracoes.linkedin !== 'https://www.linkedin.com/') {
+      ancora.setAttribute('href', configuracoes.linkedin);
+      (ancora as HTMLElement).hidden = false;
+    }
   });
   if (configuracoes.tituloSeo) document.title = configuracoes.tituloSeo;
   const descricao = document.querySelector('meta[name="description"]');
   if (descricao && configuracoes.descricaoSeo) descricao.setAttribute('content', configuracoes.descricaoSeo);
+}
+
+function preencherTecnologias(elemento: Element, tecnologias: string) {
+  elemento.replaceChildren();
+  for (const tecnologia of tecnologias.split(',').map(item => item.trim()).filter(Boolean)) {
+    const tag = document.createElement('span');
+    tag.textContent = tecnologia;
+    elemento.append(tag);
+  }
 }
 
 function imagemDoProjeto(caminho: string) {
@@ -192,23 +208,3 @@ if (configuracao?.apiKey && configuracao.projectId && configuracao.appId && !mod
     console.warn('Não foi possível carregar o conteúdo publicado do Firebase.', erro);
   }
 }
-
-const formulario = document.getElementById('contact-form') as HTMLFormElement | null;
-formulario?.addEventListener('submit', evento => {
-  evento.preventDefault();
-  if (!formulario.reportValidity()) return;
-  const dados = new FormData(formulario);
-  const assunto = encodeURIComponent('Lucas Neves — ' + String(dados.get('subject') || 'Contato'));
-  const corpo = encodeURIComponent(
-    'Nome: ' + String(dados.get('name') || '') + '\n' +
-    'E-mail: ' + String(dados.get('email') || '') + '\n\n' +
-    String(dados.get('message') || ''),
-  );
-  const emailContato = document.querySelector('a[href^="mailto:"]')?.getAttribute('href')?.split('?')[0] || 'mailto:lukas.enginer7@gmail.com';
-  const status = document.getElementById('form-status');
-  if (status) {
-    status.textContent = 'Seu aplicativo de e-mail será aberto com a mensagem endereçada para Lucas.';
-    status.classList.add('is-sent');
-  }
-  location.href = emailContato + '?subject=' + assunto + '&body=' + corpo;
-});
